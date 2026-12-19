@@ -5,19 +5,17 @@
   --text-ondark: #f8fafc;
   --muted-text: #94a3b8;
 
-  --background-light: #17263b;
+  --background-light: #f1f5f9;
   --text-onlight: #0f172a;
   --accent: #7dd3fc;
   --foreground: #171717;
   --line: #e2e8f0;
   --label: #0369a1;
-
 }
 
 @theme inline {
   --color-background: var(--background-dark);
   --color-dark-surface: #17263b;
-  --color-tag-background: #17263b;
   --color-text-ondark: var(--text-ondark);
   --color-muted-text: var(--muted-text);
   --color-accent: var(--accent);
