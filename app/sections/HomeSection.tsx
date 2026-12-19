@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 
 export const HomeSection = () => {
   return (
-    <section className="w-dvw h-[70dvh] border px-6 pt-20">
+    <section className="w-dvw h-[70dvh] px-6 pt-20">
       <div className="flex flex-col align-start justify-start">
         <h1 className="header text-[3.5rem] leading-tight font-bold self-start">
           Delivering Websites
