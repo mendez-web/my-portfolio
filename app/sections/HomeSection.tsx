@@ -2,9 +2,9 @@ import { ArrowRight } from "lucide-react";
 
 export const HomeSection = () => {
   return (
-    <section className="w-dvw h-[70dvh] px-6 pt-20">
+    <section className="w-full min-h-[70dvh] px-6 pt-20">
       <div className="flex flex-col align-start justify-start">
-        <h1 className="header text-[3.5rem] leading-tight font-bold self-start">
+        <h1 className="header text-[clamp(2.25rem,10vw,3.5rem)] leading-tight font-bold self-start">
           Delivering Websites
           <span className="text-[1.5rem] body pl-1.5">with Quality</span>
         </h1>
@@ -26,3 +26,4 @@ export const HomeSection = () => {
     </section>
   );
 };
+

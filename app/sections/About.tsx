@@ -1,6 +1,6 @@
 export const About = () => {
   return (
-    <section className=" flex flex-col w-screen h-[55vh] bg-white text-black items-center p-6">
+    <section className=" flex flex-col w-full min-h-[55vh] bg-white text-black items-center p-6">
       <div className="body text-[1rem] text-dark-surface/90 bg-accent/20 p-4 rounded-lg">
         <h1 className="header text-[2.2rem] font-bold text-center pb-4 text-black">
           About Me!
@@ -18,3 +18,4 @@ export const About = () => {
     </section>
   );
 };
+
