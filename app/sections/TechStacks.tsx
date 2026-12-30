@@ -1,25 +1,65 @@
+"use client";
+
+import { useState } from "react";
 import { StackCards } from "../components/StackCards";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { techStack } from "../temp database/techStack";
 
 export const TechStacks = () => {
+  const [selectedStack, setSelectedStack] = useState("all");
+  const items = [
+    { label: "All stacks", value: "all" },
+    { label: "Framework", value: "framework" },
+    { label: "Design/UI", value: "design" },
+    { label: "Language", value: "language" },
+  ];
+  const filteredStack =
+    selectedStack === "all"
+      ? techStack
+      : techStack.filter((item) => item.type === selectedStack);
+
   return (
-    <section className="w-screen h-auto py-18 px-10 bg-background-light flex flex-col ">
+    <section className="w-full h-auto py-18 px-10 bg-background-light flex flex-col ">
       <h1 className="header text-text-onlight text-4xl font-bold mb-10">
         My Tech Stacks.
       </h1>
-      <select className="border self-center border-black text-text-onlight rounded-xl w-70 p-2 mb-4">
-        <option value="core">
-          <p className="labels text-label mb-4">Language/Frameworks</p>
-        </option>
-        <option value="styling">
-          <p className="labels text-label mb-4 mt-">Styling/UI</p>
-        </option>
-      </select>
+      <div className="w-80vw flex items-center justify-center mb-10">
+        <Select
+          value={selectedStack}
+          onValueChange={(val) => setSelectedStack(val ?? "all")}
+        >
+          <SelectTrigger className="w-full max-w-70 border text-text-onlight border-black self-center">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectLabel>Tech Stacks</SelectLabel>
+              {items.map((item) => (
+                <SelectItem key={item.value} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+      </div>
 
       <div className="flex flex-wrap gap-4 items-center justify-center">
-        <StackCards cardName="HTML" cardImage="vercel.svg" />
-        <StackCards cardName="JavaScript" cardImage="vercel.svg" />
-        <StackCards cardName="React" cardImage="vercel.svg" />
-        <StackCards cardName="Next.Js" cardImage="vercel.svg" />
+        {filteredStack.map((tech) => (
+          <StackCards
+            key={tech.label}
+            cardName={tech.label}
+            cardImage={`/${tech.image}`}
+          />
+        ))}
       </div>
     </section>
   );
